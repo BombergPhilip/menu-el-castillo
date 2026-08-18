@@ -1,0 +1,80 @@
+:root{
+  --red:#c7392b;
+  --sand:#fbf1cf;
+  --bg:var(--sand); /* outer page background set to sand */
+  --paper:var(--sand); /* inner paper is sand */
+  --green:#1f7a44; /* dark green border */
+  --muted:#4b463f;
+  --container:720px;
+  --text:#1b1b1b;
+}
+
+*{box-sizing:border-box}
+body{font-family: 'Segoe UI', Roboto, Arial, sans-serif;line-height:1.45;background:var(--bg);color:var(--text);margin:0;padding:18px}
+.container{max-width:var(--container);margin:0 auto}
+
+/* Make the main container the sand 'paper' so text area stays sand-colored */
+main.container{background:var(--paper);padding:20px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+
+/* Sidebar styles */
+.sidebar{display:none}
+.sidebar{display:none}
+@media (min-width:900px){
+  .sidebar{display:block;position:fixed;left:24px;top:140px;width:220px;background:transparent;padding:8px;max-height:calc(100vh - 160px);overflow-y:auto;z-index:50}
+  main.container{margin-left:260px}
+}
+.sidebar .sidebar-link{display:block;padding:8px 10px;margin-bottom:6px;color:var(--text);background:transparent;border-radius:6px;text-decoration:none;font-weight:700;font-size:15px}
+.sidebar .sidebar-link:hover{background:rgba(0,0,0,0.03)}
+.sidebar .sidebar-link.active{background:var(--red);color:var(--paper)}
+
+/* scrollbar for sidebar */
+.sidebar::-webkit-scrollbar{width:10px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.12);border-radius:8px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+
+/* Menu card with green outer stripe and red inner stripe like the photo */
+.section{position:relative;max-width:680px;margin:28px auto;padding:28px;border-radius:6px;background:var(--paper) !important;box-shadow:0 6px 18px rgba(0,0,0,0.06);z-index:0;color:var(--text)}
+.section::before{content:"";position:absolute;inset:-14px;border-radius:8px;background:linear-gradient(90deg,var(--green) 0 14px,transparent 14px calc(100% - 14px),var(--green) calc(100% - 14px) 100%);z-index:-2}
+.section::after{content:"";position:absolute;inset:-8px;border-radius:6px;background:transparent;border:2px solid rgba(0,0,0,0.03);z-index:-1}
+
+.site-header{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:8px;background:var(--paper);padding:28px 0}
+.site-header h1{margin:6px 0;font-size:34px;color:var(--red);letter-spacing:2px;font-weight:900;text-transform:uppercase}
+.tagline{margin:0;color:var(--muted);font-weight:700}
+
+.contact-top{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:12px;font-weight:800;color:var(--text);font-size:15px;letter-spacing:0.02em;text-align:center}
+
+/* Hero / front cover styling */
+.hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:6px}
+.badge{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;background:var(--paper);color:var(--text);box-shadow:0 6px 0 var(--green), inset 0 -8px 0 rgba(0,0,0,0.06);border:6px solid var(--green)}
+.badge img{width:70px;height:70px;object-fit:contain;display:block}
+.title-wrap{display:flex;flex-direction:column;align-items:center}
+.title-top{font-size:28px;color:var(--red);font-weight:900;letter-spacing:4px;margin-top:4px}
+.title-main{font-size:40px;color:var(--red);font-weight:900;letter-spacing:6px;margin-top:-6px}
+
+/* Slight vintage texture feel for main section background when viewed */
+.section{background-image:none}
+
+/* Ensure items area does not inherit red background */
+.items{background:transparent}
+.item{background:transparent}
+
+.section-header{display:block;text-align:center;margin-bottom:6px}
+.section-title{font-size:22px;margin:6px 0;color:var(--text);font-weight:800;text-transform:uppercase;letter-spacing:2px}
+.section-desc{color:#333;margin-top:6px;line-height:1.4}
+
+.items{display:block;margin-top:12px}
+.item{background:transparent;padding:10px 6px;border-bottom:1px dashed rgba(0,0,0,0.06);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:6px;align-items:start}
+.item:last-child{border-bottom:0}
+.item-name{font-weight:800;color:var(--text);font-size:16px;grid-column:1}
+.price{color:#000000;font-weight:900;font-size:16px;grid-column:2;justify-self:end}
+.item-desc{color:#333;font-size:15px;margin-top:0;line-height:1.6;opacity:0.98;grid-column:1 / -1}
+
+@media (min-width:900px){
+  .section{padding:34px}
+  .site-header h1{font-size:46px}
+}
+
+.site-footer{border-top:0;padding:16px 0;margin-top:30px;color:var(--muted);font-size:13px;text-align:center}
+
+/* Small utility to center contact lines like on the photo */
+.contact{display:block;text-align:center;font-weight:800;color:var(--text);margin-top:18px}
