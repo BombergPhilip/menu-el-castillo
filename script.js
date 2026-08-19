@@ -202,6 +202,7 @@ function renderMenu(data){
 function buildSidebar(data){
   const sidebar = document.getElementById('sidebar');
   if(!sidebar) return;
+  const toggle = document.getElementById('sidebar-toggle');
   sidebar.innerHTML = '';
   data.forEach((section, idx) => {
     const a = el('a','sidebar-link', section.title);
@@ -210,6 +211,13 @@ function buildSidebar(data){
       e.preventDefault();
       const target = document.getElementById(`section-${idx}`);
       if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+      if(window.innerWidth < 600 && toggle){
+        sidebar.classList.remove('is-open');
+        sidebar.classList.add('is-closed');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.setAttribute('aria-label','Åbn menuoversigt');
+        toggle.title = 'Åbn menuoversigt';
+      }
     });
     sidebar.appendChild(a);
   });
@@ -228,6 +236,22 @@ function buildSidebar(data){
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
+
+    if(toggle){
+    const initiallyOpen = window.innerWidth >= 600;
+    sidebar.classList.toggle('is-open', initiallyOpen);
+    sidebar.classList.toggle('is-closed', !initiallyOpen);
+    toggle.setAttribute('aria-expanded', String(initiallyOpen));
+    toggle.setAttribute('aria-label', initiallyOpen ? 'Luk menuoversigt' : 'Åbn menuoversigt');
+    toggle.title = initiallyOpen ? 'Luk menuoversigt' : 'Åbn menuoversigt';
+      toggle.addEventListener('click',()=>{
+        const isOpen = sidebar.classList.toggle('is-open');
+        sidebar.classList.toggle('is-closed', !isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Luk menuoversigt' : 'Åbn menuoversigt');
+        toggle.title = isOpen ? 'Luk menuoversigt' : 'Åbn menuoversigt';
+      });
+    }
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
